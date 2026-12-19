@@ -1,0 +1,16 @@
+---
+interface Props {
+  metrics: { value: string; label: string }[];
+}
+const { metrics } = Astro.props;
+---
+{metrics.length > 0 && (
+  <div class="flex flex-wrap gap-2.5">
+    {metrics.map(({ value, label }) => (
+      <div class="min-w-[120px] rounded-lg border border-[rgba(212,175,55,0.35)] bg-[#16233A] px-3.5 py-2.5">
+        <div class="text-2xl leading-none font-bold text-[#E8C86A]">{value}</div>
+        <div class="mt-1 text-xs font-normal text-[#AAB8D0]">{label}</div>
+      </div>
+    ))}
+  </div>
+)}

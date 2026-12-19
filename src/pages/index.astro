@@ -1,15 +1,11 @@
 ---
+import Metrics from "../components/Metrics.astro";
+import WorkRows from "../components/WorkRows.astro";
 import Layout from "../components/Layout.astro";
 import RowList from "../components/RowList.astro";
 import BookingLink from "../components/BookingLink.astro";
 import { DATA, UI } from "../data";
 import { path } from "../paths";
-
-const listings = [
-  { id: "consulting", title: UI.consulting, items: DATA.consulting.slice(0, 3), link: UI.viewConsulting },
-  { id: "work", title: UI.work, items: DATA.work, link: UI.viewWork },
-  { id: "blogs", title: UI.blogs, items: DATA.blogs.slice(0, 3), link: UI.viewBlogs }
-];
 
 const contactLinks = [
   { label: DATA.contact.email, href: `mailto:${DATA.contact.email}` },
@@ -18,71 +14,60 @@ const contactLinks = [
 ];
 ---
 <Layout>
-  <section class="band">
+  <section class="band" id="about">
     <div class="wrap flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
       <div class="max-w-2xl">
         <p class="eyebrow mb-3">{DATA.title}</p>
         <h1 class="text-4xl leading-tight sm:text-5xl">{DATA.name}</h1>
         <p class="mt-4 max-w-xl text-lg leading-relaxed">{DATA.tagline}</p>
         <p class="mt-3 text-sm text-muted">{DATA.location}</p>
-        <div class="mt-7"><BookingLink /></div>
+        <p class="mt-3 leading-relaxed">{DATA.profile}</p>
+        <div class="mt-7 flex flex-wrap items-center gap-5">
+          <BookingLink>Book a conversation</BookingLink>
+          <a class="text-link" href={DATA.contact.linkedin}>{UI.linkedin}</a>
+        </div>
       </div>
       <img class="order-first size-20 shrink-0 border border-divider object-cover sm:order-none sm:size-36" src={path("/photo.jpg")} alt="" width="144" height="144" />
     </div>
+    <div class="wrap mt-7"><Metrics metrics={DATA.stats} /></div>
   </section>
 
-<section class="band" id="about">
-  <div class="wrap">
-    <h2 class="heading max-w-3xl">{DATA.aboutTitle}</h2>
-    <p class="mb-7 max-w-3xl leading-relaxed">{DATA.about}</p>
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;">
-      {DATA.stats.map(({ value, label }) => (
-        <div style="background:#16233A; border:1px solid rgba(212,175,55,0.35); border-radius:8px; padding:10px 14px; min-width:120px;">
-          <div style="font-size:24px; font-weight:700; color:#E8C86A; line-height:1;">{value}</div>
-          <div style="font-size:12px; font-weight:400; color:#AAB8D0; margin-top:4px;">{label}</div>
-        </div>
-      ))}
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2 class="heading">Selected Work</h2>
+      <WorkRows />
     </div>
-  </div>
-</section>
+  </section>
 
-  {listings.map(({ id, title, items, link }) => (
-    <section class="band" id={id}>
-      <div class="wrap">
-        <h2 class="heading">{title}</h2>
-        <RowList items={items} />
-        <a class="text-link mt-6 inline-block" href={path(`/${id}/`)}>{link}</a>
-      </div>
-    </section>
-  ))}
+  <section class="band">
+    <div class="wrap">
+      <h2 class="heading">How I Work</h2>
+      <ul class="rows">
+        {DATA.principles.map((principle) => <li class="row-title">{principle}</li>)}
+      </ul>
+    </div>
+  </section>
 
   <section class="band" id="experience">
     <div class="wrap">
-      <h2 class="heading">{UI.experience}</h2>
+      <h2 class="heading">Experience Snapshot</h2>
       <ul class="rows">
-        {DATA.experience.map(({ dates, role, company, points }) => (
+        {DATA.experience.map(({ dates, role, company }) => (
           <li>
             <p class="eyebrow mb-1">{dates}</p>
-            <h3 class="row-title">{role}</h3>
-            <p class="mt-1 text-muted">{company}</p>
-            <ul class="mt-3 list-disc space-y-1 pl-5">
-              {points.map((point) => <li>{point}</li>)}
-            </ul>
+            <h3 class="row-title">{company}</h3>
+            <p class="mt-1 text-muted">{role}</p>
           </li>
         ))}
       </ul>
-      <h3 class="row-title mt-8 mb-3">{UI.certifications}</h3>
-      <ul class="rows">
-        {DATA.certifications.map((certification) => <li>{certification}</li>)}
-      </ul>
-      <h3 class="row-title mt-8 mb-3">{UI.education}</h3>
-      <p>{DATA.education}</p>
     </div>
   </section>
 
   <section class="band" id="contact">
     <div class="wrap">
-      <h2 class="heading mb-3">{DATA.contact.ctaTitle}</h2>
+      <h2 class="heading">Insights + Contact</h2>
+      <RowList items={DATA.blogs.slice(0, 3).map(({ title, link, excerpt }) => ({ title, link, excerpt }))} />
+      <h3 class="row-title mt-8 mb-3">{DATA.contact.ctaTitle}</h3>
       <p class="max-w-2xl leading-relaxed">{DATA.contact.ctaText}</p>
       <div class="mt-6 mb-7"><BookingLink /></div>
       <ul class="rows">

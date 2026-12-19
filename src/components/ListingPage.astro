@@ -1,5 +1,6 @@
 ---
 import { DATA, UI } from "../data";
+import WorkRows from "./WorkRows.astro";
 import Layout from "./Layout.astro";
 import RowList from "./RowList.astro";
 import BookingLink from "./BookingLink.astro";
@@ -16,7 +17,7 @@ const items = DATA[section];
   <section class="band">
     <div class="wrap">
       <h1 class="heading">{title}</h1>
-      <RowList items={items} heading="h2" />
+      {section === "work" ? <WorkRows heading="h2" /> : <RowList items={items} heading="h2" />}
       {section === "consulting" && <div class="mt-7"><BookingLink /></div>}
     </div>
   </section>

@@ -1,6 +1,4 @@
 ---
-import { path } from "../paths";
-
 interface Props {
   heading?: "h2" | "h3";
   items: Array<{
@@ -8,7 +6,6 @@ interface Props {
     text?: string;
     outcome?: string;
     metrics?: { value: string; label: string }[];
-    slug?: string;
     link?: string;
     date?: string;
     excerpt?: string;
@@ -24,8 +21,6 @@ const { items, heading: Heading = "h3" } = Astro.props;
       <Heading class="row-title" style="font-weight:600;">
         {item.link ? (
           <a class="text-link" href={item.link} target="_blank" rel="noopener">{item.title}</a>
-        ) : item.slug ? (
-          <a class="text-link" href={path(`/blogs/${item.slug}/`)}>{item.title}</a>
         ) : (
           item.title
         )}

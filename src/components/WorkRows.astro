@@ -1,0 +1,26 @@
+---
+import { DATA } from "../data";
+import { path } from "../paths";
+import Metrics from "./Metrics.astro";
+
+interface Props { heading?: "h2" | "h3" }
+const { heading: Heading = "h3" } = Astro.props;
+---
+<ul class="rows">
+  {DATA.work.map(({ title, context, slug, metrics }) => (
+    <li class="p-0">
+      <a href={path(`/work/${slug}/`)} class="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-5 py-4 sm:px-7 sm:py-5 md:grid-cols-[1fr_18rem_auto]">
+        <div>
+          <Heading class="row-title group-hover:text-teal">{title}</Heading>
+          <p class="mt-1 text-sm text-muted">{context}</p>
+        </div>
+        {metrics.length > 0 && (
+          <div class="col-span-2 md:col-span-1 md:[&>div>*]:w-[8.65rem]">
+            <Metrics metrics={metrics.slice(0, 2)} />
+          </div>
+        )}
+        <span class="col-start-2 row-start-1 text-xl text-teal md:col-start-3" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>
